@@ -1,0 +1,163 @@
+{
+    "typeName": "Surnet::ParameterStore::Certificate",
+    "description": "Resource schema for creating and managing AWS Systems Manager Parameter Store Secrets with generated certificates",
+    "sourceUrl": "https://github.com/surnet/cloudformation-systemsmanager-parameterstore-certificate",
+    "definitions": {
+        "Tag": {
+            "description": "A key-value pair to associate with a resource.",
+            "type": "object",
+            "properties": {
+                "Key": {
+                    "type": "string",
+                    "description": "The key name of the tag.",
+                    "minLength": 1,
+                    "maxLength": 128
+                },
+                "Value": {
+                    "type": "string",
+                    "description": "The value for the tag.",
+                    "minLength": 0,
+                    "maxLength": 256
+                }
+            },
+            "required": [
+                "Key",
+                "Value"
+            ],
+            "additionalProperties": false
+        },
+        "CertificateOptions": {
+            "type": "object",
+            "description": "Options for certificate generation.",
+            "properties": {
+                "Serial": {
+                    "type": "integer",
+                    "description": "Whether to generate a new certificate",
+                    "default": 1
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "properties": {
+        "PrivateKeyArn": {
+            "description": "The Amazon Resource Name (ARN) of the parameter containing the Private Key.",
+            "type": "string"
+        },
+        "PublicKeyArn": {
+            "description": "The Amazon Resource Name (ARN) of the parameter containing the Public Key.",
+            "type": "string"
+        },
+        "Name": {
+            "description": "The name of the parameter. Must be unique in the current account and region.",
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-/]+$",
+            "minLength": 1,
+            "maxLength": 2048
+        },
+        "Description": {
+            "description": "Information about the parameter that you want to add to the system.",
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+        },
+        "KeyId": {
+            "description": "The KMS key ID to use to encrypt the parameter. If not provided, AWS will use the default key.",
+            "type": "string"
+        },
+        "Tier": {
+            "description": "Parameter Store parameter tier.",
+            "type": "string",
+            "enum": [
+                "Standard",
+                "Advanced"
+            ],
+            "default": "Standard"
+        },
+        "CertificateOptions": {
+            "$ref": "#/definitions/CertificateOptions",
+            "description": "Options for certificate generation."
+        },
+        "PrivateKey": {
+            "description": "The private key value. This is a read-only property populated after creation.",
+            "type": "string"
+        },
+        "PublicKey": {
+            "description": "The private key value. This is a read-only property populated after creation.",
+            "type": "string"
+        },
+        "Tags": {
+            "description": "An array of key-value pairs to apply to this resource.",
+            "type": "array",
+            "uniqueItems": true,
+            "insertionOrder": false,
+            "items": {
+                "$ref": "#/definitions/Tag"
+            }
+        }
+    },
+    "tagging": {
+        "taggable": true,
+        "tagOnCreate": true,
+        "tagUpdatable": true,
+        "cloudFormationSystemTags": true,
+        "tagProperty": "/properties/Tags"
+    },
+    "additionalProperties": false,
+    "required": [
+        "Name",
+        "CertificateOptions"
+    ],
+    "readOnlyProperties": [
+        "/properties/PrivateKeyArn",
+        "/properties/PublicKeyArn",
+        "/properties/PrivateKey",
+        "/properties/PublicKey"
+    ],
+    "primaryIdentifier": [
+        "/properties/Name"
+    ],
+    "createOnlyProperties": [
+        "/properties/Name"
+    ],
+    "handlers": {
+        "create": {
+            "permissions": [
+                "ssm:PutParameter",
+                "ssm:AddTagsToResource",
+                "kms:Encrypt",
+                "kms:GenerateDataKey"
+            ]
+        },
+        "read": {
+            "permissions": [
+                "ssm:GetParameter",
+                "kms:Decrypt"
+            ]
+        },
+        "update": {
+            "permissions": [
+                "ssm:PutParameter",
+                "ssm:AddTagsToResource",
+                "ssm:RemoveTagsFromResource",
+                "ssm:GetParameter",
+                "ssm:GetParameters",
+                "ssm:DescribeParameters",
+                "ssm:ListTagsForResource",
+                "kms:Encrypt",
+                "kms:Decrypt",
+                "kms:GenerateDataKey"
+            ]
+        },
+        "delete": {
+            "permissions": [
+                "ssm:DeleteParameter"
+            ]
+        },
+        "list": {
+            "permissions": [
+                "ssm:DescribeParameters"
+            ]
+        }
+    }
+}
