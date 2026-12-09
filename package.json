@@ -14,6 +14,7 @@
     },
     "dependencies": {
         "@amazon-web-services-cloudformation/cloudformation-cli-typescript-lib": "^1.0.6",
+        "aws-sdk": "^2.1693.0",
         "class-transformer": "0.5.1",
         "esbuild": "^0.28.2"
     },
