@@ -15,10 +15,13 @@
     "dependencies": {
         "@amazon-web-services-cloudformation/cloudformation-cli-typescript-lib": "^1.0.6",
         "class-transformer": "0.5.1",
-        "esbuild": "^0.25.0"
+        "esbuild": "^0.28.2"
     },
     "devDependencies": {
-        "@types/node": "^20.17.23",
-        "typescript": "^5.8.2"
+        "@types/node": "^24.19.4",
+        "typescript": "^7.0.2"
+    },
+    "allowScripts": {
+        "esbuild@0.28.2": true
     }
 }
